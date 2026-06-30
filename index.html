@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Joke Machine</title>
+</head>
+<body>
+    <h1>Joke Machine 🤖</h1>
+
+    <p id="setup">Loading...</p>
+    <p id="punchline"></p>
+
+    <button id="newJoke">Tell me another</button>
+
+    <script>
+        // 1. Grab the spots on the page where text will go
+        const setupEl = document.getElementById("setup");
+        const punchlineEl = document.getElementById("punchline");
+        const button = document.getElementById("newJoke");
+
+        // 2. This function orders a joke from the API
+        async function getJoke() {
+            setupEl.textContent = "Loading...";
+            punchlineEl.textContent = "";
+
+            const response = await fetch("https://official-joke-api.appspot.com/random_joke");
+            const data = await response.json();
+
+            setupEl.textContent = data.setup;
+            punchlineEl.textContent = data.punchline;
+        }
+
+        // 3. When the button is clicked, order a new joke
+        button.addEventListener("click", getJoke);
+
+        // 4. Order one joke right away when the page opens
+        getJoke();
+    </script>
+</body>
+</html>
